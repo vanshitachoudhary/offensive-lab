@@ -1,23 +1,20 @@
 # Offensive Security Virtual Lab
 
-**Day 1 · Level 1**: A Kali Linux guest VM set up in VirtualBox for safe, authorised security practice.
-
-## Overview
-This project documents a basic offensive security lab and includes a script that records proof of the environment.
+**Day 1 · Level 1**: A sandboxed Kali Linux guest VM in Oracle VirtualBox for safe, authorised security practice.
 
 ## Lab Environment
 | Component | Details |
 |---|---|
 | Hypervisor | Oracle VirtualBox |
-| Guest OS | Kali Linux |
-| Verification | `lab_check.sh` (Bash) |
+| Guest OS | Kali Linux 2026.2 (amd64) |
+| Verification script | `lab_check.sh` |
 
 ## Sandbox Configuration
-1. Shared Clipboard: **Disabled**
-2. Drag and Drop: **Disabled**
-3. Shared Folders: **None**
-4. Network adapter: disconnected during isolated practice
-5. Snapshot `clean` taken for quick recovery
+- Shared Clipboard: Disabled
+- Drag and Drop: Disabled
+- Shared Folders: Removed
+- Network adapter: disconnected during isolated practice
+- Snapshot `clean` taken for quick recovery
 
 ## How to Run
 1. Start the Kali VM in VirtualBox.
@@ -29,12 +26,19 @@ bash lab_check.sh
 ```
 
 ## Output
-The script shows and saves to `lab_report.txt`:
+The script displays:
 - Date and time
-- Operating system name
-- Virtualization type
+- Virtualization type (`oracle` means VirtualBox)
 - Network interfaces and IP addresses
-- Paths of installed tools (Nmap, Metasploit, Wireshark)
+
+## Isolation Test
+Disconnect the adapter (Devices > Network > Connect Network Adapter), then run:
+
+```bash
+ping -c 2 8.8.8.8
+```
+
+The ping should fail.
 
 ## Disclaimer
 For educational use only. Test only systems you own or have written permission to test.
