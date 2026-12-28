@@ -40,5 +40,10 @@ ping -c 2 8.8.8.8
 
 The ping should fail.
 
+## Proof
+The network adapter is disconnected: `eth0` is DOWN and the ping reports that the network is unreachable.
+
+![Isolated lab test](Screenshot%202026-12-28%20140409.png)
+
 ## Disclaimer
 For educational use only. Test only systems you own or have written permission to test.
